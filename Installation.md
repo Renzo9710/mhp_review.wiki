@@ -39,6 +39,11 @@ ____________________
     The additional arguments allow the docker container to use the graphic card of the host system. 
     
     Note that these commands are for an NVIDIA graphic card. If you have a different manufacturer, you must adapt these arguments.
+    In case you run into erros regarding the graphic card with a message like "could not select driver" check the following links for further information:
+    https://askubuntu.com/questions/1400476/docker-error-response-from-daemon-could-not-select-device-driver-with-capab
+    and https://github.com/NVIDIA/nvidia-docker/issues/1034.
+    It could be possible that the nvidia-toolkit is missing on your system to support graphic outputs of docker containers.
+
 
     This command enters the docker container directly in the ROS Workspace (_catkin_ws), already prepared for testing our planer.
 
