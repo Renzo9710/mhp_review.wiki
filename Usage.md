@@ -200,13 +200,19 @@ You can start the demo with the following command (Note that the human is includ
 ~~~
 roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=automatic human_trajectories:="<PathToMHPRepository>/mhp_robot/config/obstacles/trajectories/human_trajectory_arm.yaml" prediction_mode:=None
 ~~~
-Please include your path to the repository in the command.
+Please include your path to the repository in the command. 
+Note, the error regarding the unspecified P gain can be ignored. For further information, please refer to the [FAQ](https://github.com/Renzo9710/mhp_review/wiki/FAQ) section.
 
 In case you want to consider extrapolations of human motions, change the command as follows:
 ~~~
 roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=automatic human_trajectories:="<PathToMHPRepository>/mhp_robot/config/obstacles/trajectories/human_trajectory_arm.yaml" prediction_mode:=Polynom
 ~~~
 
+For example, the full path (including the fixed part after reaching the mhp_robot package) for the usage with the docker container is: 
+"/root/catkin_ws/src/mhp_review/mhp_robot/config/obstacles/trajectories/human_trajectory_arm.yaml"
+
+Note, these commands start the simulation itself. For starting the task execution and the planner, please refer to the [Start the task execution
+](#start-the-task-execution) section and use the service call for starting the planner and the environment (```rosservice call /start_all true```)
 ### Recorded Rosbag motion
 This demo provides a demo for the same robot motion but with a recorded motion from a Motionc capture system. 
 The recorded motion is saved as a rosbag file and included in this repository.
@@ -216,12 +222,15 @@ roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag predictio
 ~~~
 If you want to use a different rosbag or installed MHP4HRI on your own system, you have to change the bag path in the rosbag_play.yaml file.
 
-In case you want to consider extrapolations of human motion (and uncertainties of the extrapolation), change the command as follows:
+In case you want to consider extrapolations of human motion (and uncertainties of the extrapolation if you set the uncertainty_mode to GMM or Constant), change the command as follows:
 ~~~
-roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag prediction_mode:=Polynom uncertainty_mode:=GMM
+roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag prediction_mode:=Polynom uncertainty_mode:=None
 ~~~
 
-The following two images show a snapshot of the results if motion extrapolations are included. It is visible that the planner takes a longer path to avoid the human if only the current position is available (left image). If motion extrapolations are available, the robot uses a path closer to the human, reaching the goal faster since the planner gets the information that the human moves the arms up (right image).
+Note, these commands start the simulation itself. For starting the task execution and the planner, please refer to the [Start the task execution
+](#start-the-task-execution) section and use the service call for starting the planner and the environment (```rosservice call /start_all true```)
+
+The following two images show a snapshot of the results if motion extrapolations are included. It is visible that the planner takes a longer path to avoid the human if only the current position is available (left image). If motion extrapolations are available, the robot uses a path closer to the human, reaching the goal faster since the planner gets the information that the human moves the arms up (right image). Note, that the results can differ depending on the hardware and other tasks running on the system since they influence the computation time of the planner and the number of iterations. For more information about our hardware, please refer to the tested systems section on the [installation](https://github.com/Renzo9710/mhp_review/wiki/Installation#tested-systems-requirements) page.
 No motion prediction             |  Polynomial extrapolation
 :------------------------:|:-------------------------:
  ![No_pred](https://github.com/Renzo9710/mhp_review/assets/58257654/c641eba1-136e-4a96-b638-3dc118066e7c)| ![Poly_pred](https://github.com/Renzo9710/mhp_review/assets/58257654/35eb99b9-0fcf-4a65-9a98-8d95af52dddb)
