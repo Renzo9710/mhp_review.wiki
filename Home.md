@@ -5,6 +5,7 @@ This wiki provides additional information about the installation (and tested sys
 - [Usage](https://github.com/Renzo9710/mhp_review/wiki/Usage)
 - [References](https://github.com/Renzo9710/mhp_review/wiki/References)
 - [Future Releases](https://github.com/Renzo9710/mhp_review/wiki/Future-Releases)
+- [FAQ](https://github.com/Renzo9710/mhp_review/wiki/FAQ)
 
 
 ## Note for the reviewers

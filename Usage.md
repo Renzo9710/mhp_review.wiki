@@ -212,13 +212,13 @@ This demo provides a demo for the same robot motion but with a recorded motion f
 The recorded motion is saved as a rosbag file and included in this repository.
 You can start the demo with the following command (Note that the human is included as one default obstacle):
 ~~~
-roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag prediction_mode:=None
+roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag prediction_mode:=None uncertainty_mode:=None
 ~~~
 If you want to use a different rosbag or installed MHP4HRI on your own system, you have to change the bag path in the rosbag_play.yaml file.
 
-In case you want to consider extrapolations of human motion, change the command as follows:
+In case you want to consider extrapolations of human motion (and uncertainties of the extrapolation), change the command as follows:
 ~~~
-roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag prediction_mode:=Polynom
+roslaunch ur_launch ur10_simulation.launch workspace_monitor_mode:=bag prediction_mode:=Polynom uncertainty_mode:=GMM
 ~~~
 
 The following two images show a snapshot of the results if motion extrapolations are included. It is visible that the planner takes a longer path to avoid the human if only the current position is available (left image). If motion extrapolations are available, the robot uses a path closer to the human, reaching the goal faster since the planner gets the information that the human moves the arms up (right image).

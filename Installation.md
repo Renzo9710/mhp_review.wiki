@@ -12,9 +12,9 @@ At the end of this page we provide information about our systems and possible li
  Tested with docker version 24.0.2
 
 1. <a id="step1"></a> Manually download the Dockerfile from the docker folder in the repository
-2. <a id="step2"></a> Build the docker image: 
+2. <a id="step2"></a> Build the docker image (navigate into the folder where the Dockerfile is located or add the path of the Dockerfile): 
     ~~~
-    docker build -t mhp .
+    docker build -t mhp . -f Dockerfile
     ~~~
      
     This command builds a docker image named *mhp*, which is ready to use
